@@ -376,7 +376,7 @@ body.tv .tvqr .prz b{color:var(--green)}
         { a: 'UQDf…c3B1', v: 12050, p: 85.2 }, { a: 'UQAa…0x1p', v: 5210.4, p: -12.6 }, { a: 'UQBv…kk2Z', v: 25.4, p: 0.31 } ] };
       fetchedAt = Date.now(); render(); return;
     }
-    fetch('board.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+    fetch('https://nmonastyrskiy-top.github.io/keeper-bl-leaderboard/board.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d) board = d; else if (!board) board = { u: new Date().toISOString(), n: 0, k: 0, rows: [] }; fetchedAt = Date.now(); render(); })
       .catch(function () {});
   }
