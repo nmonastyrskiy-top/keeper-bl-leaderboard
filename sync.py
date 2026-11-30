@@ -178,7 +178,13 @@ def main():
             continue
         label.setdefault(raw, mask(text.strip()))
 
-    acc = accounts_for(set(label), secret('METABASE_API_KEY', 'keeper-bl-metabase')) if label else {}
+    mb_key = secret('METABASE_API_KEY', 'keeper-bl-metabase')
+    try:  # connection check, so a broken key shows up in the log even before anyone enters
+        http(METABASE + '/api/user/current', headers={'x-api-key': mb_key}, timeout=20)
+        print('metabase: ok')
+    except Exception as e:
+        print('metabase: FAILED', str(e)[:120])
+    acc = accounts_for(set(label), mb_key) if label else {}
     jobs = [(raw, a) for raw, s in acc.items() for a in s]
     with ThreadPoolExecutor(max_workers=6) as ex:
         res = list(ex.map(lambda j: (j[0], lighter_window(j[1], w0, w1)), jobs))
