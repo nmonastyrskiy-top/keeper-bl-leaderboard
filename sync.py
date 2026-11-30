@@ -184,6 +184,11 @@ def main():
         print('metabase: ok')
     except Exception as e:
         print('metabase: FAILED', str(e)[:120])
+    try:
+        http(LIGHTER + '/account?by=index&value=1', timeout=20)
+        print('lighter: ok')
+    except Exception as e:
+        print('lighter: FAILED', str(e)[:120])
     acc = accounts_for(set(label), mb_key) if label else {}
     jobs = [(raw, a) for raw, s in acc.items() for a in s]
     with ThreadPoolExecutor(max_workers=6) as ex:
