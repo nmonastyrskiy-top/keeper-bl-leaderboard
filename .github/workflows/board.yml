@@ -1,0 +1,32 @@
+name: Update leaderboard
+on:
+  schedule:
+    - cron: '*/5 * * * *'   # GitHub runs this roughly every 5-10 minutes
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build board.json (Typeform -> Metabase -> Lighter)
+        env:
+          TYPEFORM_TOKEN: ${{ secrets.TYPEFORM_TOKEN }}
+          METABASE_API_KEY: ${{ secrets.METABASE_API_KEY }}
+        run: python3 sync.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
